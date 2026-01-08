@@ -1,0 +1,7 @@
+{
+  "name": "Alpha-Art Adventures",
+  "description": "An interactive alphabet learning app for kids that uses Gemini AI to generate custom illustrations for every letter from A to Z.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
