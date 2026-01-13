@@ -9,28 +9,27 @@ export const generateImageForWord = async (letter: string, word: string, style: 
   let stylePrompt = "";
   switch (style) {
     case 'Fairy':
-      stylePrompt = "magical, ethereal fairy-tale aesthetic with sparkles and soft glowing light";
+      stylePrompt = "magical fairy-tale aesthetic, ethereal glowing lights, sparkles, whimsical storybook illustration style";
       break;
     case 'Vehicle':
-      stylePrompt = "mechanical detail, dynamic movement, automotive photography style";
+      stylePrompt = "dynamic automotive photography, mechanical detail, chrome reflections, professional car commercial style";
       break;
     case 'Flower':
-      stylePrompt = "botanical garden aesthetic, macro floral photography, vibrant petals";
+      stylePrompt = "macro botanical photography, ultra-detailed petals, morning dew drops, vibrant garden aesthetic";
       break;
     case 'Space':
-      stylePrompt = "cosmic background, nebula clouds, cinematic sci-fi lighting";
+      stylePrompt = "cinematic space exploration style, cosmic nebula background, starry galaxy, futuristic sci-fi lighting";
       break;
     case 'Ocean':
-      stylePrompt = "underwater photography, sunbeams through water, aquatic atmosphere";
+      stylePrompt = "underwater National Geographic style photography, sun rays through blue water, aquatic life, highly detailed bubbles";
       break;
     default:
-      stylePrompt = "highly realistic, professional photography, cinematic lighting, sharp focus, 8k resolution";
+      stylePrompt = "National Geographic style professional photography, cinematic lighting, 8k resolution, photorealistic, sharp focus";
   }
 
-  const prompt = `A highly realistic, professional photographic image of a ${word}. 
-  Style details: ${stylePrompt}. 
-  The image should be centered, clean composition, no text, no letters, no watermark. 
-  Focus on high detail and lifelike textures.`;
+  const prompt = `A single, high-resolution, professional photographic image of a ${word}. 
+  Visual Style: ${stylePrompt}. 
+  The composition is clean and centered. No text, no letters, no logos, no humans. Focus on realistic textures and lifelike details.`;
   
   try {
     const response = await ai.models.generateContent({
@@ -50,9 +49,9 @@ export const generateImageForWord = async (letter: string, word: string, style: 
         return `data:image/png;base64,${part.inlineData.data}`;
       }
     }
-    throw new Error("No image data found in response");
+    throw new Error("Failed to extract image data.");
   } catch (error) {
-    console.error("Image generation failed:", error);
+    console.error("AI Generation Error:", error);
     throw error;
   }
 };
@@ -88,7 +87,7 @@ export const speakText = async (text: string): Promise<void> => {
       source.start();
     }
   } catch (error) {
-    console.error("Speech generation failed:", error);
+    console.error("Audio generation error:", error);
   }
 };
 
